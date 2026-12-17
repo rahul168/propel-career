@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BUILD_TIME: new Date().toISOString(),
   },
   serverExternalPackages: ["@react-pdf/renderer", "playwright", "playwright-core", "mammoth", "@sendgrid/mail"],
+  typescript: {
+    // Opt-in for low-memory hosts (Render free tier, 512 MB) where `next build`'s type check runs
+    // out of heap. Unset everywhere else, so Vercel and local builds still type-check.
+    ignoreBuildErrors: process.env.SKIP_BUILD_TYPECHECK === "1",
+  },
   turbopack: {
     resolveAlias: {
       canvas: "./src/empty-module.ts",
